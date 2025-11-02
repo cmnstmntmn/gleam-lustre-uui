@@ -13,3 +13,35 @@ Playing round with lustre server components
          │
          └──> Android client (Jetpack renderer) applies patches → Compose views
 ```
+
+```
+          ┌───────────────────────────────┐
+          │         Gleam Server           │
+          │  (Business Logic + State)      │
+          └───────────────────────────────┘
+                        │
+                        ▼
+          ┌───────────────────────────────┐
+          │       Server Component / IR    │
+          │  - Platform-agnostic Node tree│
+          │  - Minimal patches / deltas   │
+          │  - Initial snapshot           │
+          └───────────────────────────────┘
+                        │
+          ┌─────────────┴─────────────┐
+          │                           │
+          ▼                           ▼
+ ┌─────────────────┐         ┌─────────────────┐
+ │ Web Renderer    │         │ Native Renderer │
+ │ (Lustre client) │         │ (iOS / SwiftUI  │
+ │                 │         │  or Android)    │
+ │ - Receives JSON │         │                 │
+ │   patches       │         │ - Receives same │
+ │ - Applies DOM   │         │   patches       │
+ │   diff / patch  │         │ - Maps IR nodes │
+ │ - Sends events  │         │   → native views│
+ │   back to server│         │ - Applies minimal│
+ │                 │         │   updates       │
+ └─────────────────┘         └─────────────────┘
+
+```
